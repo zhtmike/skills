@@ -36,17 +36,18 @@ Out of scope: re-running the target's CI (its verdict stands), and the agent's p
 - Register follows the poster's role: target-repo write access, verified; unresolved runs non-committer.
   - A non-committer posts suggestions — findings, evidence, fix directions; no verdict or gating language.
   - CI/process narration (untriggered jobs, runs, admission) is maintainer territory — never a finding or comment.
-- One shape, top to bottom: the opening (a committer's verdict, a non-committer's first finding), re-review accounting, a findings pointer, enumerated coverage, footer — nothing else; findings inline on a PR.
+- One shape: the opening (a committer's verdict, a non-committer's first finding), re-review accounting, a findings pointer, enumerated coverage, footer — nothing else.
+  - Each finding is a numbered inline thread: `file`, `line`, imperative ask, at most one fact or cross-link.
+  - Draft and present this form for the go, never a flat list.
 - A re-review accounts for every prior-round finding — fixed, re-flagged, or retracted with evidence — in author-resolvable terms: an unposted round's findings enter fresh and standalone.
   - A reviewer-side withdrawal — scope or taste — never reaches the review.
   - Verified-fixed findings may share a line; accounting outranks the cap.
 - When the round ends, remove every artifact this review created — worktree, diffs, briefs, lane outputs, drafts once consumed.
-- Posting is the user's by default — draft only.
-  - The user's explicit go on the exact text — file and inline comments — opts in: post verbatim via gh.
+- Posting is the user's by default.
+  - The user's explicit go on that form opts in: post as presented.
   - Re-fetch head and conversation at the ask and again at the go — movement or newer feedback re-opens the review, not the post.
   - Review text is the only remote write — never commit or push code.
-- Compact: ≤ 30 lines.
-  - Numbered findings, 1–3 lines each: `file:line` + imperative ask + at most one fact or cross-link (fix snippets excepted).
+- Compact: body ≤ 30 lines; threads ≤ 3 lines (fix snippets excepted).
   - No tables, praise sections, or `[verified]` tags — verify silently; cite a run/artifact only when it carries one.
   - Blocking findings all ship, cap or no cap; past ~7, non-blocking nits drop or go one-line.
 - Severity by verb choice, not labels.
