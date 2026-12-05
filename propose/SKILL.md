@@ -15,9 +15,10 @@ Out of scope: trivial edits; executing a design this workflow already accepted (
 
 ## Situate the design
 
-- Check the parent or upstream project's precedent before inventing a convention — its habits are the ecosystem's default.
+- Check the charter, sibling efforts, and the upstream's precedent before inventing.
+  - Boundaries already drawn are composed with, never re-owned.
+  - The ecosystem's habits are the default convention.
 - Lines the work judges or reshapes carry their landing commits — read the recent ones: a deliberate recent change is context, never a blind flag; reversing one is named.
-- Read the higher-level charter and sibling efforts for boundaries already drawn; compose with them, never re-own their scope.
 - Name new generations by identity, not version ordinals — ordinals collide with neighbors and expire.
 - Migration follows the neighboring code: add alongside, warn while the old path still works, delete only after a window.
   - Renaming the old path belongs to the delete, not the add.
@@ -25,11 +26,10 @@ Out of scope: trivial edits; executing a design this workflow already accepted (
 ## Author the minimal contract
 
 - The boundary's behavior is the deliverable — it outlives the machinery, which may land minimal and harden later provided the observable contract holds.
-- Design for the problem the code has today: a mode for a case not yet landed or an enum for a single caller is over-engineering even when internally consistent.
 - State goal and non-goals, constraints with evidence, the contract surface, the smallest first slice, and a testable done-when per slice.
   - An ambiguous ask is clarified with the user before the design — questions and answers ride the brief verbatim.
 - Pin behaviors, not vocabulary: freeze what must hold — ordering, error and shutdown semantics; signatures, enums, and schemas stay provisional until a first run of the behavior pins exercises them.
-- Every frozen surface names its payer — the concrete near-term exercise that types it. No payer, no freeze.
+- Every frozen surface names its payer — the concrete near-term exercise that types it; a mode for an unlanded case or an enum for one caller has none. No payer, no freeze.
 - If an existing switch already expresses a behavior, extend it; never mint parallel vocabulary that then needs reconciling with the old.
 - Find the module that already owns the problem before designing a second owner for it.
 - State each contract exactly once — a second statement of the same contract drifts into contradiction.
@@ -53,6 +53,9 @@ Out of scope: trivial edits; executing a design this workflow already accepted (
   - Goal: is it reasonable for that problem — worth doing, rightly scoped? An unreasonable goal is a finding for the user, never a silent re-aim.
   - Approach: is the mechanism reasonable against its alternatives and the neighbors — the simplest that holds the contract?
   - Weight: should this be specified now — has a first exercise paid for freezing it?
+- A finding may stand on evidence the tree cannot hold — upstream guidance, ecosystem practice, prior art, known failure modes — fetched and cited, never recalled.
+  - The lane is dispatched with whatever lookup the harness provides; lacking one, the claim is named unverified.
+- Each look answers one named question and stops; a question wider than one lookup is a finding — scope its investigation before acceptance — never a widening of the round.
 - Recall axes ride this body, never the brief — the lane reads it for them.
 - The challenge names each new public surface's closest same-kind analog — repo or dependency — and flags departures with no align-or-diverge decision.
 - Every design faces one challenge review before acceptance, dispatched fresh: one wave per round at full weight, parent keeping findings, never transcripts.
@@ -66,9 +69,9 @@ Out of scope: trivial edits; executing a design this workflow already accepted (
 ## Anchor, then code
 
 - Anchor the accepted text — behavior pins, non-goals, the smallest first slice, its done-when — where the project anchors designs (its issue, RFC, or doc convention); this skill stops at the anchor.
-- Acceptance is the user's yes on that text after a challenge round with no unresolved findings — a clean review is not agreement.
-- The acceptance ask carries its round's verdict — the challenge ran and closed with no unresolved findings; a design without its round is not presented.
-- Names stay provisional through the proving run; the finishing pass freezes them — a scratch script never does.
+- Acceptance is the user's yes on that text, asked with its round's verdict.
+  - A clean review is not agreement; a design without its clean round is not presented.
+- A proving run's scratch script freezes no name — the finishing pass does.
 
 ## Slicing — designs that span multiple commits
 
