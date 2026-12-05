@@ -27,6 +27,7 @@ Out of scope: trivial edits; executing a design this workflow already accepted (
 - The boundary's behavior is the deliverable — it outlives the machinery, which may land minimal and harden later provided the observable contract holds.
 - Design for the problem the code has today: a mode for a case not yet landed or an enum for a single caller is over-engineering even when internally consistent.
 - State goal and non-goals, constraints with evidence, the contract surface, the smallest first slice, and a testable done-when per slice.
+  - An ambiguous ask is clarified with the user before the design — questions and answers ride the brief verbatim.
 - Pin behaviors, not vocabulary: freeze what must hold — ordering, error and shutdown semantics; signatures, enums, and schemas stay provisional until a first run of the behavior pins exercises them.
 - Every frozen surface names its payer — the concrete near-term exercise that types it. No payer, no freeze.
 - If an existing switch already expresses a behavior, extend it; never mint parallel vocabulary that then needs reconciling with the old.
@@ -48,7 +49,7 @@ Out of scope: trivial edits; executing a design this workflow already accepted (
 ## Review the design, not the details
 
 - The challenge judges at design altitude, in this order — verifying the claims a finding stands on, leaving line-level semantics to the proving build:
-  - Direction: does the design answer the user's ask, root cause not symptom — or a problem reframed beside it?
+  - Direction: does the design answer the user's ask, root cause not symptom — or a problem reframed beside it? An ambiguous ask is a finding for the user, never a reading the parent picks alone.
   - Goal: is it reasonable for that problem — worth doing, rightly scoped? An unreasonable goal is a finding for the user, never a silent re-aim.
   - Approach: is the mechanism reasonable against its alternatives and the neighbors — the simplest that holds the contract?
   - Weight: should this be specified now — has a first exercise paid for freezing it?
@@ -56,7 +57,7 @@ Out of scope: trivial edits; executing a design this workflow already accepted (
 - The challenge names each new public surface's closest same-kind analog — repo or dependency — and flags departures with no align-or-diverge decision.
 - Every design faces one challenge review before acceptance, dispatched fresh: one wave per round at full weight, parent keeping findings, never transcripts.
   - Every review lane runs at high or maximum thinking, whatever its model — a fast model at low thinking reviews nothing.
-  - The brief carries the design text plus pointers — the tree, the user's ask and corrections verbatim, the investigation report with its flagged-unverified claims, prior rounds' findings — never the parent's questions, quoted rules, or summaries.
+  - The brief carries the design text plus pointers — the tree, the user's ask, clarifications, and corrections verbatim, the investigation report with its flagged-unverified claims, prior rounds' findings — never the parent's questions, quoted rules, or summaries.
   - The lane enumerates its recall sweep by these axes; a pass with none re-dispatches, an enumerated zero-finding sweep stands.
 - No dispatch mechanism: the challenge falls back in-session, disclosed as un-fresh — never silently self-reviewed.
 - Each round re-verifies the previous round's fixes and stops when the round's unresolved findings are empty.
@@ -67,8 +68,7 @@ Out of scope: trivial edits; executing a design this workflow already accepted (
 - Anchor the accepted text — behavior pins, non-goals, the smallest first slice, its done-when — where the project anchors designs (its issue, RFC, or doc convention); this skill stops at the anchor.
 - Acceptance is the user's yes on that text after a challenge round with no unresolved findings — a clean review is not agreement.
 - The acceptance ask carries its round's verdict — the challenge ran and closed with no unresolved findings; a design without its round is not presented.
-- After the anchor, the behavior pins and the named first slice are enough to start that slice's code.
-- Names stay provisional through the proving run; the finishing pass freezes them — a scratch script of a narrower question never does.
+- Names stay provisional through the proving run; the finishing pass freezes them — a scratch script never does.
 
 ## Slicing — designs that span multiple commits
 

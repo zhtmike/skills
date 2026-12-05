@@ -27,7 +27,7 @@ Out of scope: re-running the target's CI (its verdict stands), and the agent's p
 - Recall judges the change against the whole system it lands in — call sites, infra, structure, same-pattern instances, recent landings — not only where findings point.
   - An enumerated zero stands.
 - Large or multi-subsystem targets: one wave of parallel fast read-only agents, one per subsystem.
-  - Each brief: its slice plus pointers — rule files, this body — no questions, quotes, or summaries.
+  - Each brief: its slice plus pointers — the change's stated purpose, rule files, this body — never the parent's questions, quoted rules, or summaries.
   - Each hands back `file:line` findings; the parent merges, dedupes, re-verifies the borderline.
   - No dispatch mechanism: review in this session, say so, narrow to what fits.
 - Every review lane runs at high or maximum thinking, whatever its model — a fast model at low thinking reviews nothing.
@@ -70,8 +70,7 @@ Out of scope: re-running the target's CI (its verdict stands), and the agent's p
    - Until then, the workaround's end-user surface (examples, launchers, config recipes) keeps serving the legacy path — retargets ship with the closing change.
 4. **Generality & reuse** — does this solve only one case? Prefer extending existing infra over parallel mechanisms.
    - Near-identical copies of already-landed work must become one — deliberate test-fixture copies excepted.
-   - A new public surface is held to the closest analog — repo or dependency same-kind equivalent — flag departures with no align-or-diverge decision, or width without justification.
-   - A design or refactor change is judged against the codebase's (and upstream's) established structure, read before writing findings; departures need an align-or-diverge decision.
+   - A new public surface, design, or refactor is held to its closest analog or the codebase's established structure, read first — repo, dependency, or upstream — flagging departures with no align-or-diverge decision, or width without justification.
    - Domain-free helpers in domain modules belong in the utils layer — or upstream ships them.
 5. **Single-use indirection** — globals/helpers/configs used once: inline them.
 6. **Tests & evidence** — every behavior change needs a test in the same PR; prefer cheap CPU tests (weight, not count); never fake imports or mock what you could construct.

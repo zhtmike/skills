@@ -14,7 +14,6 @@ Approvals, remotes, branches, commit messages, and the pre-commit fresh review.
 ## Git actions — approval-gated
 - Never commit or push without the user's explicit approval.
   - Not approval: silence, work looking finished, an outcome-naming request, a request to read something.
-  - Approval is an explicit go.
   - A standing repo pre-approval from the user stands in for that approval — paid by the fresh review.
 - Just before every commit, on every path: run the repo's pre-commit hooks (if configured) and the relevant CPU tests (if they exist) — fix or report failures first. At commit time only, not after every edit.
   - List the covering tests before running any — relevance is coverage of the changed code, not the suite.
@@ -59,16 +58,17 @@ Approvals, remotes, branches, commit messages, and the pre-commit fresh review.
 - A lane granted execution — it must run checks or fixtures — gets an outright destructive-command ban in its brief, and the repo is snapshotted before dispatch.
   - The brief carries the session's verification record — what ran, its scope, observed results.
   - The lane re-runs only what that record leaves uncovered or a finding doubts — selected the same way, never a default repeat.
-- The brief carries the artifact — final diff plus full drafted commit message — and pointers, never questions, quoted rule subsets, or summaries:
+- The brief carries the artifact — final diff plus full drafted commit message — and pointers, never the parent's questions, quoted rules, or summaries:
   - Rule files by path: every writer body that governed the change — writing and finishing each — plus the project's `AGENTS.md`, its contributing guides.
   - The lane judges applicability per rule, never wholesale: each carried body is read, and a skipped rule is named in the pass.
   - A code change whose brief carries no finishing-pass body stops the gate: run the pass, then re-brief.
   - Task evidence by path, what exists: the change's design text, its investigation report, prior review rounds' findings — absent entries are skipped, never reconstructed.
+  - The user's ask, clarifications, and corrections ride the brief verbatim — the change is judged against what was asked, not the message's claims.
 - Its job is a genuine review, not a formatting pass: correctness, logic and edge cases, tests that actually test the behavior, security where relevant.
   - A carried writer body's rules are findings-grade alongside correctness — that body's own precedence governs, never a taste discount.
   - Plus the conventions in force and this file's message rules (root-cause narrative, numbers, self-contained bodies, verified trailers).
   - What only editing time could show is out of scope — no speculating.
-- The pass enumerates its recall sweep — edge cases examined, conformance to the change's design text where one exists, claim provenance.
+- The pass enumerates its recall sweep — fit to the ask, edge cases examined, conformance to the change's design text where one exists, claim provenance.
   - Lines the work judges or reshapes carry their landing commits — read the recent ones: a deliberate recent change is context, never a blind flag; reversing one is named.
   - No sweep, or findings all checklist-visible (format, counts, message shape) with none traced to a carried body — is disengagement: re-dispatch, sweep demanded first.
   - An enumerated sweep with zero findings stands.
