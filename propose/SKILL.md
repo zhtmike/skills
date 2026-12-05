@@ -1,6 +1,6 @@
 ---
 name: propose
-description: "MUST load before drafting or materially revising the design for a non-trivial change — any plan others will implement or operate: interface, subsystem, refactor, migration, workflow, RFC — and before implementing a design written elsewhere: verify its claims, flag departures, slice multi-commit scope. Pin the smallest behavior contract others build against, keep machinery minimal, review weight as hard as correctness. Not for trivial edits, not for the proving build of a design accepted in this workflow."
+description: "MUST load before drafting or materially revising the design for a non-trivial change — any plan others will implement or operate: interface, subsystem, refactor, migration, workflow, RFC — and before implementing a design written elsewhere: verify claims, flag departures, slice multi-commit scope. Pin the smallest behavior contract, keep machinery minimal, challenge direction, goal, approach, and weight before detail. Not for trivial edits, not for the proving build of a design accepted in this workflow."
 ---
 
 # Propose
@@ -9,7 +9,7 @@ description: "MUST load before drafting or materially revising the design for a 
 
 ## Scope — the design gate before code
 
-Fires for the changes that need agreement before code: a new interface or subsystem, a refactor or migration plan, a multi-step series. A design written elsewhere (an RFC, another team's spec) enters through this skill even when only implementation was asked — its claims were never verified here and its acceptance never challenged here: verify claims against what exists, flag departures to the user before coding, slice multi-commit scope into green milestones. This skill ends when the user has accepted one short text — behavior pins, non-goals, the smallest first slice, its done-when — and that text is anchored; it does not write the slice.
+Fires for the changes that need agreement before code: a new interface or subsystem, a refactor or migration plan, a multi-step series. A design written elsewhere (an RFC, another team's spec) enters through this skill even when only implementation was asked — its claims were never verified here and its acceptance never challenged here. This skill ends when the user has accepted one short text — behavior pins, non-goals, the smallest first slice, its done-when — and that text is anchored; it does not write the slice.
 
 Out of scope: trivial edits; executing a design this workflow already accepted (its challenge and acceptance happened here); interrogating a person's plan at their request (a different concern); the proving build of an agreed approach.
 
@@ -24,8 +24,7 @@ Out of scope: trivial edits; executing a design this workflow already accepted (
 
 ## Author the minimal contract
 
-- The boundary's behavior is the deliverable: it outlives the machinery, so design effort lands there.
-- Machinery behind the boundary may land minimal and harden later, provided the observable contract holds.
+- The boundary's behavior is the deliverable — it outlives the machinery, which may land minimal and harden later provided the observable contract holds.
 - Design for the problem the code has today: a mode for a case not yet landed or an enum for a single caller is over-engineering even when internally consistent.
 - State goal and non-goals, constraints with evidence, the contract surface, the smallest first slice, and a testable done-when per slice.
 - Pin behaviors, not vocabulary: freeze what must hold — ordering, error and shutdown semantics; signatures, enums, and schemas stay provisional until a first run of the behavior pins exercises them.
@@ -46,20 +45,22 @@ Out of scope: trivial edits; executing a design this workflow already accepted (
 - Feedback revises the design by delta: still-valid text stands as written, and each new point joins the document's established voice.
   - The latest feedback earns no amplification — no bold, capitals, or repetition re-centering the document on its wording.
 
-## Review for weight, not only correctness
+## Review the design, not the details
 
-- Correctness reviews (consistency, implementability) always reward more specification — weight needs its own axis, asked out loud.
-- The weight question, this body's recall axis, verbatim: should this be specified now — has a first exercise paid for freezing it?
-  - The challenge lane reads this body for it — the question rides the body, never the brief.
+- The challenge judges at design altitude, in this order — verifying the claims a finding stands on, leaving line-level semantics to the proving build:
+  - Direction: does the design answer the user's ask, root cause not symptom — or a problem reframed beside it?
+  - Goal: is it reasonable for that problem — worth doing, rightly scoped? An unreasonable goal is a finding for the user, never a silent re-aim.
+  - Approach: is the mechanism reasonable against its alternatives and the neighbors — the simplest that holds the contract?
+  - Weight: should this be specified now — has a first exercise paid for freezing it?
+- Recall axes ride this body, never the brief — the lane reads it for them.
 - The challenge names each new public surface's closest same-kind analog — repo or dependency — and flags departures with no align-or-diverge decision.
 - Every design faces one challenge review before acceptance, dispatched fresh: one wave per round at full weight, parent keeping findings, never transcripts.
   - Every review lane runs at high or maximum thinking, whatever its model — a fast model at low thinking reviews nothing.
-  - The brief carries the design text plus pointers — the tree, the task's investigation report with its flagged-unverified claims, prior rounds' findings — never questions, quotes, or summaries.
-  - The lane enumerates its recall sweep; a pass with none re-dispatches, an enumerated zero-finding sweep stands.
+  - The brief carries the design text plus pointers — the tree, the user's ask and corrections verbatim, the investigation report with its flagged-unverified claims, prior rounds' findings — never the parent's questions, quoted rules, or summaries.
+  - The lane enumerates its recall sweep by these axes; a pass with none re-dispatches, an enumerated zero-finding sweep stands.
 - No dispatch mechanism: the challenge falls back in-session, disclosed as un-fresh — never silently self-reviewed.
-- Each round re-verifies the previous round's fixes and stops when the weight pass's unresolved findings are empty.
-- A finding that asks to freeze a surface with no payer is resolved by cutting that surface.
-- A design that passes correctness while freezing unexercised surface is over-engineered: cut inside the accepted direction rather than restart.
+- Each round re-verifies the previous round's fixes and stops when the round's unresolved findings are empty.
+- A frozen surface with no payer is cut, inside the accepted direction — never qualified, never a restart.
 
 ## Anchor, then code
 
